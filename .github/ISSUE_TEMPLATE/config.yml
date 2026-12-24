@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: How does it decide?
+    url: https://github.com/Memeslamic-Enterprises/milkhaus-pulse#how-it-works
+    about: When it posts, when it stays quiet and why

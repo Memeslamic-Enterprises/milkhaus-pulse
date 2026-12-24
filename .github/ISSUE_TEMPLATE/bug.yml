@@ -1,0 +1,33 @@
+name: Something does not work
+description: A false alarm, a missed outage or a failed run
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "**This repo is public.** Never paste a webhook address, a token or a channel ID."
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What went wrong?
+      options: [It announced an outage that was not one, It missed a real outage, The recovery message is wrong or missing, A run failed, The runs stopped, Something else]
+    validations:
+      required: true
+  - type: input
+    id: when
+    attributes:
+      label: When?
+      description: Date and time with time zone
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Lines from the run log
+      description: "The line that starts with `minecraft:`, and any error"
+      render: text
