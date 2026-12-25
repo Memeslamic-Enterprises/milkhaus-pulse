@@ -1,0 +1,15 @@
+#!/bin/sh
+# Refuses pushes to main (AGENTS.md). Only passing on a commit that is already on a remote main is let through.
+while read -r _ sha ref old; do
+  case $ref in refs/heads/main | refs/heads/master) ;; *) continue ;; esac
+  if git merge-base --is-ancestor "$old" "$sha" 2>/dev/null &&
+    [ -n "$(git for-each-ref --contains "$sha" 'refs/remotes/*/main' 'refs/remotes/*/master' 2>/dev/null)" ]; then continue; fi
+  cat >&2 <<'END'
+Refused: main only changes through a pull request. Move the work to a branch:
+  git switch -c yourname/<issue>-short-topic
+  git push -u origin HEAD
+  gh pr create
+The steps are in AGENTS.md.
+END
+  exit 1
+done
